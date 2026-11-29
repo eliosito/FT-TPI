@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'wouter';
 import api from "../../../api.js";
-import ClubUltimosEventos from '../../../secciones/Organizadores/OrganizacionPage/ClubUltimosEventos.jsx';
-import "./OrganizacionPage.css";
+import ClubTusPublicaciones from '../../../secciones/Organizadores/OrganizacionPage/ClubTusPublicaciones.jsx';
+import "./OrganizacionPublicacion.css";
 
-export default function PerfilOrganizacionClub() {
+export default function OrgPublicaciones() {
   const { id } = useParams();
 
   const [org, setOrg] = useState(null);
@@ -36,7 +36,7 @@ export default function PerfilOrganizacionClub() {
   return (
     <main className="orgC-layout">
 
-      <ClubUltimosEventos idOrg={id} />
+      <ClubTusPublicaciones idOrg={id} />
 
 
     </main>

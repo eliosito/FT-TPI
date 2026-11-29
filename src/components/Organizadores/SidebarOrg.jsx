@@ -36,7 +36,6 @@ function SidebarOrg() {
         getOrgClub();
     }, [id]);
 
-    const base = `/privado/organizacion/${id}`;
 
     function Item({ to, icono, texto }) {
         const activo = location === to;
@@ -61,16 +60,16 @@ function SidebarOrg() {
 
             <p className="sidebar-titulo">EVENTOS</p>
             <nav className="sidebar-nav">
-                <Item to={base} icono={<LuLayoutGrid />} texto="Panel" />
-                <Item to={`${base}/eventos`} icono={<LuUsers />} texto="Eventos" />
-                <Item to={`${base}/publicaciones`} icono={<LuChartNoAxesCombined />} texto="Publicaciones" />
-                <Item to={`${base}/entradas`} icono={<LuWallet />} texto="Entradas" />
+                <Item to="/" icono={<LuLayoutGrid />} texto="Panel" />
+                <Item to="/eventos" icono={<LuUsers />} texto="Eventos" />
+                <Item to="/publicaciones"  icono={<LuChartNoAxesCombined />} texto="Publicaciones" />
+                <Item to="/entradas" icono={<LuWallet />} texto="Entradas" />
             </nav>
 
             <p className="sidebar-titulo">SECCION</p>
             <nav className="sidebar-nav">
-                <Item to={`${base}/cuentas`} icono={<LuCopy />} texto="Crear cuentas" />
-                <Item to={`${base}/seccion`} icono={<LuBookOpen />} texto="SECCION" />
+                <Item to="/cuentas" icono={<LuCopy />} texto="Crear cuentas" />
+                <Item to="/seccion" icono={<LuBookOpen />} texto="SECCION" />
             </nav>
 
         </aside>

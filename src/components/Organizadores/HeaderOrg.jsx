@@ -27,7 +27,7 @@ function HeaderOrg() {
                 </div>
 
                 <nav className="header-nav3">
-                    <Link href="/privado/">Home</Link>
+                    <Link href="~/privado/">Home</Link>
                     <button onClick={CerrarSesion} > Cerrar Sesion</button>
                 </nav>
 

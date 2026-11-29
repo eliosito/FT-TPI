@@ -1,0 +1,156 @@
+/* El contenedor (el slide o la grilla donde pongas la tarjeta) define el ancho.
+   Agregale esta clase al elemento padre de la tarjeta. */
+.slide-publicacion {
+    container: slide / inline-size;
+}
+
+.tarjetaClub-Publi {
+    /* Cambiá solo este valor para ajustar la altura */
+    --alto-tarjeta: 420px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);  /* imagen a la izquierda */
+    grid-template-rows: minmax(0, 1fr);                          /* la fila no crece por el contenido */
+    width: 100%;
+    max-width: 900px;
+    height: var(--alto-tarjeta);                                 /* alto fijo: todas iguales */
+    background: #141418;
+    border: 1px solid #25262c;
+    border-radius: 24px;
+    overflow: hidden;
+    box-sizing: border-box;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #ffffff;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tarjetaClub-Publi:hover {
+    border-color: #3a3d45;
+    transform: translateY(-2px);
+}
+
+/* ===== Imagen ===== */
+.tarjetaPubli-imagen {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    background: #000;
+}
+
+.tarjetaPubli-imagen img {
+    position: absolute;      /* llena el contenedor sí o sí */
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===== Info ===== */
+.tarjetaPubli-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 24px 24px 20px 22px;
+}
+
+/* Título con línea debajo (máximo 3 líneas) */
+.tarjetaPubli-titulo {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tarjetaPubli-titulo::after {
+    content: "";
+    display: block;
+    width: 57px;
+    height: 2px;
+    margin-top: 14px;
+    background: #ffffff;
+}
+
+/* Descripción */
+.tarjetaPubli-descripcion {
+    margin: 16px 0 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #c9ccd1;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 8;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Fecha: discreta y pegada abajo */
+.tarjetaPubli-fecha {
+    margin: auto 0 0;
+    padding-top: 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #8a8e97;
+}
+
+/* ===== Tarjeta media ===== */
+@container slide (max-width: 700px) {
+    .tarjetaClub-Publi {
+        --alto-tarjeta: 360px;
+        border-radius: 20px;
+    }
+
+    .tarjetaPubli-info {
+        padding: 18px 18px 16px 16px;
+    }
+
+    .tarjetaPubli-titulo {
+        font-size: 1.35rem;
+    }
+
+    .tarjetaPubli-descripcion {
+        font-size: 0.9rem;
+        -webkit-line-clamp: 6;
+    }
+}
+
+/* ===== Tarjeta angosta (celulares) ===== */
+@container slide (max-width: 480px) {
+    .tarjetaClub-Publi {
+        --alto-tarjeta: 300px;
+        grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+        border-radius: 16px;
+    }
+
+    .tarjetaPubli-info {
+        padding: 12px 12px 12px 10px;
+    }
+
+    .tarjetaPubli-titulo {
+        font-size: 1.05rem;
+        -webkit-line-clamp: 3;
+    }
+
+    .tarjetaPubli-titulo::after {
+        margin-top: 8px;
+    }
+
+    .tarjetaPubli-descripcion {
+        margin-top: 10px;
+        font-size: 0.8rem;
+        -webkit-line-clamp: 5;
+    }
+
+    .tarjetaPubli-fecha {
+        font-size: 0.7rem;
+    }
+}

@@ -14,8 +14,11 @@ import PrivateLayout from './layouts/PrivateLayout';
 import PrivateOrgLayout from './layouts/PrivateOrgLayout';
 import NoEncontrada from './pages/Clients/NoEncontrada';
 import AuthLayout from './layouts/AuthLayout';
-import PerfilOrganizacionClub from './pages/Organizadores/OrganizacionPage/OrganizacionPage';
 
+
+import OrgControlPanel from './pages/Organizadores/OrganizacionPage/OrganizacionControlPanel';
+import OrgPublicaciones from './pages/Organizadores/OrganizacionPage/OrganizacionPublicacion';
+import OrgEventos from './pages/Organizadores/OrganizacionPage/OrganizacionEventos';
 
 import RutaProtegida from './components/RutaProtegida';
 import RutaPublica from './components/RutaPublica';
@@ -113,10 +116,15 @@ function App() {
           </RutaProtegidaClub>
         </Route>
 
-        <Route path="/privado/organizacion/:id">
+        <Route path="/privado/organizacion/:id" nest>
           <RutaProtegidaClub soloSocios>
             <PrivateOrgLayout>
-              <PerfilOrganizacionClub />
+              <Switch>
+                <Route path="/"component={OrgControlPanel} />
+                <Route path="/publicaciones"component={OrgPublicaciones} />
+                <Route path="/eventos"component={OrgEventos} />
+
+              </Switch>
             </PrivateOrgLayout>
           </RutaProtegidaClub>
         </Route>
