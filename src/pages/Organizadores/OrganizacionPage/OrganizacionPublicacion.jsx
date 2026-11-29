@@ -37,6 +37,7 @@ export default function OrgPublicaciones() {
     <main className="orgC-layout">
 
       <ClubTusPublicaciones idOrg={id} />
+      
 
 
     </main>

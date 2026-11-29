@@ -13,7 +13,7 @@ function HeaderOrg() {
     
     function CerrarSesion  () {   
         localStorage.removeItem("token")
-        navigate("/privado/login")
+        navigate("~/privado/login")
         
 
     }

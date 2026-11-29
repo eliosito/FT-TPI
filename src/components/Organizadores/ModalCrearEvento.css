@@ -1,0 +1,156 @@
+.modalE-fondo {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+}
+
+.modalE-caja {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: min(760px, 94vw);
+  max-height: 94vh;
+  overflow-y: auto;
+  padding: 22px 22px 20px;
+  background: #000000;
+  border: 1px solid #25262c;
+  border-radius: 14px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+/* ===== Header ===== */
+.modalE-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 4px 16px;
+  border-bottom: 1px solid #1d2638;
+}
+
+.modalE-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #16222f;
+  color: #4cc9f0;
+  font-size: 1.3rem;
+}
+
+.modalE-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.modalE-header p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #8a8e97;
+}
+
+/* ===== Campos ===== */
+.modalE-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.modalE-campo span {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.modalE-campo input,
+.modalE-campo textarea {
+  width: 100%;
+  padding: 14px 14px;
+  background: #151c2b;
+  border: 1px solid #222c3f;
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-sizing: border-box;
+  outline: none;
+  color-scheme: dark;       /* íconos de fecha y hora en oscuro */
+  transition: border-color 0.15s ease;
+}
+
+.modalE-campo textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.modalE-campo input::placeholder,
+.modalE-campo textarea::placeholder {
+  color: #6b7280;
+}
+
+.modalE-campo input:focus,
+.modalE-campo textarea:focus {
+  border-color: #1f8fb3;
+}
+
+/* Dos campos en una fila */
+.modalE-fila {
+  display: flex;
+  gap: 16px;
+}
+
+/* ===== Footer ===== */
+.modalE-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.modalE-enviar,
+.modalE-cancelar {
+  padding: 11px 34px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s ease, color 0.15s ease;
+}
+
+.modalE-enviar {
+  background: #137a9b;
+  color: #ffffff;
+}
+
+.modalE-cancelar {
+  background: transparent;
+  color: #8a8e97;
+}
+
+.modalE-enviar:hover {
+  filter: brightness(1.15);
+}
+
+.modalE-cancelar:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 560px) {
+  .modalE-fila {
+    flex-direction: column;
+  }
+}

@@ -2,7 +2,11 @@ import "./ClubTusPublicaciones.css"
 import TarjetaEvento from "../../../components/Clients/Tarjetas/TarjetaEvento";
 import { useState, useEffect } from "react";
 import { traerEventosOrg } from "../../../services/eventosOrg";
+import ModalCrearEvento from "../../../components/Organizadores/ModalCrearEvento";
+
+
 function ClubTusEventos({ idOrg }) {
+    const [modalAbierto, setModalAbierto] = useState(false);
     const [eventos, setEventos] = useState([]);
     const [error, setError] = useState(null);
     
@@ -22,6 +26,8 @@ function ClubTusEventos({ idOrg }) {
 
             <div className="ClubPubli-header">
                 <h2>Tus Eventos.</h2>
+                <button onClick={() => setModalAbierto(true)}>Crear evento +</button>
+
             </div>
 
             {error && <p className="ClubPublierror-mensaje">{error}</p>}
@@ -41,6 +47,17 @@ function ClubTusEventos({ idOrg }) {
                     />
                 ))}
             </div>
+            
+            {modalAbierto && (
+                <ModalCrearEvento
+                    idOrg={idOrg}
+                    onCerrar={() => setModalAbierto(false)}
+                    onCreada={(nueva) => {
+                        setPublicaciones((prev) => [nueva, ...prev]);
+                        setModalAbierto(false);
+                    }}
+                />
+            )}
 
         </section>
     );
