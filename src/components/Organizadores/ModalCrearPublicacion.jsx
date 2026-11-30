@@ -27,18 +27,18 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar }) {
     }
 
     return (
-        <div className="modal-fondo" onClick={onCerrar}>
-            <form className="modal-caja" onClick={(e) => e.stopPropagation()} onSubmit={enviar}>
+        <div className="modalP-fondo" onClick={onCerrar}>
+            <form className="modalP-caja" onClick={(e) => e.stopPropagation()} onSubmit={enviar}>
 
-                <div className="modal-header">
-                    <div className="modal-icono"><LuSend /></div>
+                <div className="modalP-header">
+                    <div className="modalP-icono"><LuSend /></div>
                     <div>
                         <h3>Crear Publicacion</h3>
                         <p>Completa los datos para la publicacion</p>
                     </div>
                 </div>
 
-                <label className="modal-campo">
+                <label className="modalP-campo">
                     <span>Titulo de la publicion</span>
                     <input
                         placeholder="Ej. VIENE EL PEPE"
@@ -48,7 +48,7 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar }) {
                     />
                 </label>
 
-                <label className="modal-campo">
+                <label className="modalP-campo">
                     <span>Contenido del Post</span>
                     <textarea
                         placeholder="..."
@@ -57,7 +57,7 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar }) {
                     />
                 </label>
 
-                <label className="modal-campo">
+                <label className="modalP-campo">
                     <span>Imagen de post</span>
                     <input
                         placeholder="URL de la imagen"
@@ -67,11 +67,11 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar }) {
                     />
                 </label>
 
-                <div className="modal-footer">
-                    <span className="modal-fecha">Fecha Actual: {fechaActual}</span>
-                    <div className="modal-botones">
-                        <button type="button" className="modal-cancelar" onClick={onCerrar}>Cancelar</button>
-                        <button type="submit" className="modal-enviar">Publicacion</button>
+                <div className="modalP-footer">
+                    <span className="modalP-fecha">Fecha Actual: {fechaActual}</span>
+                    <div className="modalP-botones">
+                        <button type="button" className="modalP-cancelar" onClick={onCerrar}>Cancelar</button>
+                        <button type="submit" className="modalP-enviar">Publicacion</button>
                     </div>
                 </div>
 

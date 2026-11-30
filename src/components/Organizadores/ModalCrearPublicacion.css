@@ -1,4 +1,4 @@
-.modal-fondo {
+.modalP-fondo {
   position: fixed;
   inset: 0;
   display: flex;
@@ -8,7 +8,7 @@
   z-index: 100;
 }
 
-.modal-caja {
+.modalP-caja {
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -25,7 +25,7 @@
 }
 
 /* ===== Header ===== */
-.modal-header {
+.modalP-header {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -33,7 +33,7 @@
   border-bottom: 1px solid #2a2e33;
 }
 
-.modal-icono {
+.modalP-icono {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -46,13 +46,13 @@
   font-size: 1.3rem;
 }
 
-.modal-header h3 {
+.modalP-header h3 {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 700;
 }
 
-.modal-header p {
+.modalP-header p {
   margin: 2px 0 0;
   font-size: 0.72rem;
   font-weight: 500;
@@ -60,19 +60,19 @@
 }
 
 /* ===== Campos ===== */
-.modal-campo {
+.modalP-campo {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.modal-campo span {
+.modalP-campo span {
   font-size: 0.9rem;
   font-weight: 700;
 }
 
-.modal-campo input,
-.modal-campo textarea {
+.modalP-campo input,
+.modalP-campo textarea {
   width: 100%;
   padding: 14px 12px;
   background: #151c2b;
@@ -87,23 +87,23 @@
   transition: border-color 0.15s ease;
 }
 
-.modal-campo textarea {
+.modalP-campo textarea {
   min-height: 90px;
   resize: vertical;
 }
 
-.modal-campo input::placeholder,
-.modal-campo textarea::placeholder {
+.modalP-campo input::placeholder,
+.modalP-campo textarea::placeholder {
   color: #6b7280;
 }
 
-.modal-campo input:focus,
-.modal-campo textarea:focus {
+.modalP-campo input:focus,
+.modalP-campo textarea:focus {
   border-color: #1f8fb3;
 }
 
 /* ===== Footer ===== */
-.modal-footer {
+.modalP-footer {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -111,18 +111,18 @@
   margin-top: 8px;
 }
 
-.modal-fecha {
+.modalP-fecha {
   font-size: 0.72rem;
   font-weight: 700;
 }
 
-.modal-botones {
+.modalP-botones {
   display: flex;
   gap: 10px;
 }
 
-.modal-enviar,
-.modal-cancelar {
+.modalP-enviar,
+.modalP-cancelar {
   padding: 10px 28px;
   border: none;
   border-radius: 8px;
@@ -133,20 +133,20 @@
   transition: filter 0.15s ease;
 }
 
-.modal-enviar {
+.modalP-enviar {
   background: #137a9b;
   color: #ffffff;
 }
 
-.modal-cancelar {
+.modalP-cancelar {
   background: transparent;
   color: #8a8e97;
 }
 
-.modal-enviar:hover {
+.modalP-enviar:hover {
   filter: brightness(1.15);
 }
 
-.modal-cancelar:hover {
+.modalP-cancelar:hover {
   color: #ffffff;
 }
