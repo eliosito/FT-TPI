@@ -2,14 +2,16 @@ import { useState } from "react";
 import api from "../../api";
 import { LuCalendarPlus } from "react-icons/lu";
 import "./ModalCrearEvento.css";
+import Modal from "../../components/Modal"
 
-export default function ModalCrearEvento({ idOrg, onCerrar }) {
+export default function ModalCrearEvento({ idOrg, onCerrar, onCreada }) {
     const [nombre, setNombre] = useState("");
     const [descripcion, setDescripcion] = useState("");
     const [fecha, setFecha] = useState("");
     const [hora, setHora] = useState("");
     const [lugar, setLugar] = useState("");
     const [capacidad, setCapacidad] = useState("");
+    const [error, setError] = useState(null);
 
     async function enviar(e) {
         e.preventDefault();
@@ -23,15 +25,16 @@ export default function ModalCrearEvento({ idOrg, onCerrar }) {
                 lugar,
                 hora,
             });
-            window.location.reload();
+            onCreada();
         } catch (err) {
             console.error(err.response?.status, err.response?.data);
+            setError(err.response?.data || "No se pudo crear el evento");
         }
     }
 
     return (
-        <div className="modalE-fondo" onClick={onCerrar}>
-            <form className="modalE-caja" onClick={(e) => e.stopPropagation()} onSubmit={enviar}>
+        <Modal abierto={true} onCerrar={onCerrar}>
+            <form className="modalE-form"  onSubmit={enviar}>
 
                 <div className="modalE-header">
                     <div className="modalE-icono"><LuCalendarPlus /></div>
@@ -111,7 +114,10 @@ export default function ModalCrearEvento({ idOrg, onCerrar }) {
                     <button type="submit" className="modalE-enviar">Continuar</button>
                 </div>
 
+                {error && <p className="modalE-error">{error}</p>}
+
             </form>
-        </div>
+
+        </Modal>
     );
 }

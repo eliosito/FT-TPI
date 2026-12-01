@@ -43,14 +43,14 @@ function CarruselPublicacion() {
 
             <Swiper
                 modules={[Navigation, Pagination, Autoplay]}
-                spaceBetween={40}
+                spaceBetween={10}
                 slidesPerView={1}
                 navigation
                 pagination={{ clickable: true }}
                 autoplay={{ delay: 4000, disableOnInteraction: false }}
                 breakpoints={{
-                    1100: { slidesPerView: 2 },
-                    1700: { slidesPerView: 3 },
+
+                    1280: { slidesPerView: 4 },
                 }}
             >
                 {Publicaciones.map((publicacion) => (

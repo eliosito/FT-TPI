@@ -9,16 +9,21 @@ function ClubTusEventos({ idOrg }) {
     const [modalAbierto, setModalAbierto] = useState(false);
     const [eventos, setEventos] = useState([]);
     const [error, setError] = useState(null);
-    
-    useEffect(() => {
-        traerEventosOrg(idOrg)
-        .then((data) => {
+
+
+    async function cargar() {
+        try {
+            const data = await traerEventosOrg(idOrg);
             setEventos(data);
-        })
-        .catch((error) => {
-            console.error(error.response?.status, error.response?.data);
+            setError(null);
+        } catch (err) {
+            console.error(err.response?.status, err.response?.data);
             setError("No se pudieron cargar los eventos");
-        });
+        }
+    }
+
+    useEffect(() => {
+        cargar();
     }, [idOrg]);
 
     return (
@@ -43,18 +48,18 @@ function ClubTusEventos({ idOrg }) {
                         hora={evento.hora}
                         agotado={evento.capacidad}
 
-                        
+
                     />
                 ))}
             </div>
-            
+
             {modalAbierto && (
                 <ModalCrearEvento
                     idOrg={idOrg}
                     onCerrar={() => setModalAbierto(false)}
-                    onCreada={(nueva) => {
-                        setPublicaciones((prev) => [nueva, ...prev]);
-                        setModalAbierto(false);
+                    onCreada={() => {
+                        cargar();                  
+                        setModalAbierto(false);   
                     }}
                 />
             )}

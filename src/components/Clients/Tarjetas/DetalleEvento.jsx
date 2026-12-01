@@ -30,7 +30,7 @@ function DetalleEvento({ evento, onCerrar, onAgregar }) {
                             <span className="detalle-lugar">{evento.lugar}</span>
                         </h2>
 
-                        <p className="detalle-descripcion-titulo">Descripcion:</p>
+                        <p className="detalle-descripcion-titulo">Descripcion: {evento.descripcion}</p>
                         <div className="detalle-descripcion">
                             {/* acá va la descripción del evento */}
                         </div>
