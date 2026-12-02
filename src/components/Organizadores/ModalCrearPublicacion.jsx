@@ -4,7 +4,7 @@ import Modal from "../Modal";
 import { LuSend } from "react-icons/lu";
 import "./ModalCrearPublicacion.css";
 
-export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreado }) {
+export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
     const [titulo, setTitulo] = useState("");
     const [descripcion, setDescripcion] = useState("");
     const [imgUrl, setImgUrl] = useState("");
@@ -25,8 +25,9 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreado }) {
                 organizador_id: idOrg,
                 activo: 1,
             });
-            onCreado?.();
+            onCreada();
             onCerrar();
+            
         } catch (err) {
             console.error(err.response?.status, err.response?.data);
             setError("No se pudo crear la publicación. Intentá de nuevo.");

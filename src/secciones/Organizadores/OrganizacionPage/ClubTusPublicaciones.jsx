@@ -1,5 +1,5 @@
 import "./ClubTusPublicaciones.css"
-import TarjetaPublicacion from "../../../components/Organizadores/Tarjetas/TarjetaPublicacion";
+import TarjetaPublicacion from "../../../components/Clients/Tarjetas/TarjetaPublicacion";
 import { useState, useEffect } from "react";
 import { traerPublicacionesOrg } from "../../../services/publicacionesOrg";
 import ModalCrearPublicacion from "../../../components/Organizadores/ModalCrearPublicacion";
@@ -10,15 +10,20 @@ function ClubTusPublicaciones({ idOrg }) {
     const [publicaciones, setPublicaciones] = useState([]);
     const [error, setError] = useState(null);
 
-    useEffect(() => {
-        traerPublicacionesOrg(idOrg)
-            .then((data) => {
+
+    async function cargar() {
+            try {
+                const data = await traerPublicacionesOrg(idOrg);
                 setPublicaciones(data);
-            })
-            .catch((error) => {
-                console.error(error.response?.status, error.response?.data);
-                setError("No se pudieron cargar los eventos");
-            });
+                setError(null);
+            } catch (err) {
+                console.error(err.response?.status, err.response?.data);
+                setError("No se pudieron cargar las publicaciones");
+            }
+        }
+
+    useEffect(() => {
+        cargar()
     }, [idOrg]);
 
     return (
@@ -36,7 +41,7 @@ function ClubTusPublicaciones({ idOrg }) {
                     <TarjetaPublicacion
                         key={publicacion.id_publicacion}
                         titulo={publicacion.titulo}
-                        img_url={publicacion.img_url}
+                        imagen={publicacion.img_url}
                         descripcion={publicacion.descripcion}
                         fecha_creacion={publicacion.fecha_creacion}
                     />
@@ -47,8 +52,8 @@ function ClubTusPublicaciones({ idOrg }) {
                 <ModalCrearPublicacion
                     idOrg={idOrg}
                     onCerrar={() => setModalAbierto(false)}
-                    onCreada={(nueva) => {
-                        setPublicaciones((prev) => [nueva, ...prev]);
+                    onCreada={ () => {
+                        cargar();   
                         setModalAbierto(false);
                     }}
                 />
