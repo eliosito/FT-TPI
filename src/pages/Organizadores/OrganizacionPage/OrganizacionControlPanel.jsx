@@ -3,6 +3,7 @@ import { useParams } from 'wouter';
 import api from "../../../api.js";
 import ClubUltimosEventos from '../../../secciones/Organizadores/OrganizacionPage/ClubUltimosEventos.jsx';
 import "./OrganizacionControlPanel.css";
+import ClubResumen from '../../../secciones/Organizadores/OrganizacionPage/ClubResumen.jsx';
 
 export default function OrgControlPanel() {
   const { id } = useParams();
@@ -36,6 +37,7 @@ export default function OrgControlPanel() {
   return (
     <main className="orgC-layout">
 
+      <ClubResumen idOrg={id} />
       <ClubUltimosEventos idOrg={id} />
 
 
