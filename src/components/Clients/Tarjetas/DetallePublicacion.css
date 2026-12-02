@@ -1,24 +1,18 @@
-.detalle-publicacion-fondo {
-    position: fixed;
-    z-index: 1000;
-    inset: 0;
-    display: grid;
-    padding: 24px;
-    place-items: center;
-    background: rgb(0 0 0 / 58%);
+/* La caja de Modal.jsx se ensancha para este detalle.
+   El fondo oscuro, la sombra y las esquinas redondeadas ya los pone la caja. */
+.modal-caja:has(.detalle-publicacion) {
+    max-width: 1000px;
+    box-sizing: border-box;
 }
 
 .detalle-publicacion {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
-    width: min(100%, 1000px);
+    width: 100%;
     height: min(82vh, 650px);
     min-height: 420px;
     overflow: hidden;
-    border-radius: 20px;
-    background: #fff;
-    box-shadow: 0 16px 55px rgb(0 0 0 / 32%);
 }
 
 .detalle-publicacion-imagen {
@@ -141,17 +135,15 @@
 }
 
 @media (max-width: 650px) {
-    .detalle-publicacion-fondo {
-        padding: 14px;
+    .modal-caja:has(.detalle-publicacion) {
+        max-width: 480px;
     }
 
     .detalle-publicacion {
         grid-template-columns: 1fr;
         grid-template-rows: minmax(180px, 42vh) minmax(0, 1fr);
-        width: min(100%, 480px);
         height: min(90vh, 760px);
         min-height: 0;
-        border-radius: 16px;
     }
 
     .detalle-publicacion-info {

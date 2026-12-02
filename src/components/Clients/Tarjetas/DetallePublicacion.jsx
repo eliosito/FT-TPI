@@ -1,5 +1,5 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
+import Modal from "../../Modal";   // ajustá la ruta si Modal.jsx está en otro lado
 import "./DetallePublicacion.css";
 
 export default function DetallePublicacion({ publicacion, onClose }) {
@@ -13,23 +13,11 @@ export default function DetallePublicacion({ publicacion, onClose }) {
         organizador_id,
     } = publicacion;
 
-    useEffect(() => {
-        function cerrarConEscape(event) {
-            if (event.key === "Escape") onClose();
-        }
-
-        window.addEventListener("keydown", cerrarConEscape);
-        return () => window.removeEventListener("keydown", cerrarConEscape);
-    }, [onClose]);
-
     return (
-        <div className="detalle-publicacion-fondo" onClick={onClose}>
+        <Modal abierto={true} onCerrar={onClose}>
             <section
                 className="detalle-publicacion"
-                role="dialog"
-                aria-modal="true"
                 aria-label={titulo || "Detalle de publicación"}
-                onClick={(event) => event.stopPropagation()}
             >
                 <div className="detalle-publicacion-imagen">
                     {imagen && <img src={imagen} alt={titulo || "Publicación"} />}
@@ -78,6 +66,6 @@ export default function DetallePublicacion({ publicacion, onClose }) {
                     {fecha && <time className="detalle-publicacion-fecha">{fecha}</time>}
                 </div>
             </section>
-        </div>
+        </Modal>
     );
 }
