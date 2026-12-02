@@ -1,6 +1,5 @@
 import { useState } from "react";
 import api from "../../api";
-import Modal from "../Modal";
 import { LuCalendarPlus } from "react-icons/lu";
 import "./ModalCrearEvento.css";
 import Modal from "../../components/Modal"

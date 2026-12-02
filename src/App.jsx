@@ -19,6 +19,7 @@ import AuthLayout from './layouts/AuthLayout';
 import OrgControlPanel from './pages/Organizadores/OrganizacionPage/OrganizacionControlPanel';
 import OrgPublicaciones from './pages/Organizadores/OrganizacionPage/OrganizacionPublicacion';
 import OrgEventos from './pages/Organizadores/OrganizacionPage/OrganizacionEventos';
+import OrgEntradas from "./pages/Organizadores/OrganizacionPage/OrganizacionEntradas";
 
 import RutaProtegida from './components/RutaProtegida';
 import RutaPublica from './components/RutaPublica';
@@ -123,7 +124,7 @@ function App() {
                 <Route path="/"component={OrgControlPanel} />
                 <Route path="/publicaciones"component={OrgPublicaciones} />
                 <Route path="/eventos"component={OrgEventos} />
-
+                <Route path="/entradas" component={OrgEntradas} />
               </Switch>
             </PrivateOrgLayout>
           </RutaProtegidaClub>

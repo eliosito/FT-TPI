@@ -32,3 +32,8 @@ export async function traerResumen(id) {
     ...(rrpps[0] ?? rrpps),
   };
 }
+
+export async function traerEntradasOrg(idOrg) {
+    const respuesta = await api.get(`/controlPanel/entradas/${idOrg}`);
+    return respuesta.data;
+}

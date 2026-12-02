@@ -1,5 +1,5 @@
 import "./ClubTusPublicaciones.css"
-import TarjetaEvento from "../../../components/Clients/Tarjetas/TarjetaEvento";
+import TarjetaEventoPrivado from "../../../components/Organizadores/Tarjetas/TarjetaEventoPrivado";
 import { useState, useEffect } from "react";
 import { traerEventosOrg } from "../../../services/eventosOrg";
 import ModalCrearEvento from "../../../components/Organizadores/ModalCrearEvento";
@@ -39,15 +39,9 @@ function ClubTusEventos({ idOrg }) {
 
             <div className="ClubPubli-grid">
                 {eventos.map((evento) => (
-                    <TarjetaEvento
+                    <TarjetaEventoPrivado
                         key={evento.id_evento}
-                        nombre={evento.nombre}
-                        imagen={evento.imagen}
-                        lugar={evento.lugar}
-                        fecha={evento.fecha}
-                        hora={evento.hora}
-                        agotado={evento.capacidad}
-
+                        evento={evento}
 
                     />
                 ))}
