@@ -1,5 +1,6 @@
 import { useState } from "react";
 import api from "../../api";
+import Modal from "../Modal";
 import { LuCalendarPlus } from "react-icons/lu";
 import "./ModalCrearEvento.css";
 import Modal from "../../components/Modal"
@@ -33,8 +34,8 @@ export default function ModalCrearEvento({ idOrg, onCerrar, onCreada }) {
     }
 
     return (
-        <Modal abierto={true} onCerrar={onCerrar}>
-            <form className="modalE-form"  onSubmit={enviar}>
+        <Modal abierto={true} onCerrar={onCerrar} variante="priv">
+            <form className="modalE-form" onSubmit={enviar}>
 
                 <div className="modalE-header">
                     <div className="modalE-icono"><LuCalendarPlus /></div>
@@ -117,7 +118,6 @@ export default function ModalCrearEvento({ idOrg, onCerrar, onCreada }) {
                 {error && <p className="modalE-error">{error}</p>}
 
             </form>
-
         </Modal>
     );
 }
