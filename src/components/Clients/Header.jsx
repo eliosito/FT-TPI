@@ -2,33 +2,24 @@ import { Link } from "wouter";
 import "./Header.css";
 
 import { FaRegUserCircle } from "react-icons/fa";
-
 import { LuShoppingCart } from "react-icons/lu";
-
 import { IoSearch } from "react-icons/io5";
-
 import { useLocation } from "wouter";
-
 import { getUsuario } from "../../auth";
 
 function Header() {
-    const [, navigate] = useLocation()
+    const [, navigate] = useLocation();
     const usuario = getUsuario();
 
     function CerrarSesion() {
-        localStorage.removeItem("token")
-        navigate("/publico/login")
-
-
+        localStorage.removeItem("token");
+        navigate("/publico/login");
     }
+
     return (
         <header className="wick-header">
             <div className="header-container">
-
-
-                <div className="header-logo">
-                    WickHub
-                </div>
+                <div className="header-logo">WickHub</div>
 
                 <nav className="header-nav">
                     <Link href="/">Home</Link>
@@ -36,29 +27,29 @@ function Header() {
                     <Link href="/publico/rastro">Mi rastro</Link>
 
                     {usuario ? (
-                        <button onClick={CerrarSesion} > Cerrar Sesion</button>
-
+                        <button type="button" onClick={CerrarSesion}>
+                            Cerrar sesión
+                        </button>
                     ) : (
-                        <button onClick={CerrarSesion} > Iniciar sesion</button>
+                        <button type="button" onClick={() => navigate("/publico/login")}>
+                            Iniciar sesión
+                        </button>
                     )}
 
-
+                    <Link
+                        href={usuario?.socio ? "/privado/" : "/publico/membresia"}
+                        className="header-cta"
+                    >
+                        {usuario?.socio ? "Panel de control" : "Hazte socio"}
+                    </Link>
                 </nav>
 
                 <div className="header-icons">
                     <LuShoppingCart />
-
-
-
                     <IoSearch />
-
                     {usuario && <span>Bienvenido {usuario.nombre}</span>}
                     <FaRegUserCircle />
-
-
-
                 </div>
-
             </div>
         </header>
     );
