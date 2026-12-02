@@ -1,45 +1,54 @@
 import { useState } from "react";
-import api from "../../api"
+import api from "../../api";
+import Modal from "../Modal";
 import { LuSend } from "react-icons/lu";
 import "./ModalCrearPublicacion.css";
 
-export default function ModalCrearPublicacion({ idOrg, onCerrar }) {
+export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreado }) {
     const [titulo, setTitulo] = useState("");
     const [descripcion, setDescripcion] = useState("");
     const [imgUrl, setImgUrl] = useState("");
+    const [enviando, setEnviando] = useState(false);
+    const [error, setError] = useState("");
 
     const fechaActual = new Date().toLocaleDateString("es-AR");
 
     async function enviar(e) {
         e.preventDefault();
+        setEnviando(true);
+        setError("");
         try {
-            await api.post(`publicaciones/crear`, {
-                titulo,
-                descripcion,
-                img_url: imgUrl,
+            await api.post("publicaciones/crear", {
+                titulo: titulo.trim(),
+                descripcion: descripcion.trim(),
+                img_url: imgUrl.trim(),
                 organizador_id: idOrg,
                 activo: 1,
             });
-            window.location.reload();
+            onCreado?.();
+            onCerrar();
         } catch (err) {
             console.error(err.response?.status, err.response?.data);
+            setError("No se pudo crear la publicación. Intentá de nuevo.");
+        } finally {
+            setEnviando(false);
         }
     }
 
     return (
-        <div className="modalP-fondo" onClick={onCerrar}>
-            <form className="modalP-caja" onClick={(e) => e.stopPropagation()} onSubmit={enviar}>
+        <Modal abierto={true} onCerrar={onCerrar} variante="priv">
+            <form className="modalP-form" onSubmit={enviar}>
 
                 <div className="modalP-header">
                     <div className="modalP-icono"><LuSend /></div>
                     <div>
-                        <h3>Crear Publicacion</h3>
-                        <p>Completa los datos para la publicacion</p>
+                        <h3>Crear publicación</h3>
+                        <p>Completá los datos para la publicación</p>
                     </div>
                 </div>
 
                 <label className="modalP-campo">
-                    <span>Titulo de la publicion</span>
+                    <span>Título de la publicación</span>
                     <input
                         placeholder="Ej. VIENE EL PEPE"
                         value={titulo}
@@ -49,33 +58,39 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar }) {
                 </label>
 
                 <label className="modalP-campo">
-                    <span>Contenido del Post</span>
+                    <span>Contenido del post</span>
                     <textarea
-                        placeholder="..."
+                        placeholder="¿Qué querés contar?"
                         value={descripcion}
                         onChange={(e) => setDescripcion(e.target.value)}
                     />
                 </label>
 
                 <label className="modalP-campo">
-                    <span>Imagen de post</span>
+                    <span>Imagen del post</span>
                     <input
+                        type="url"
                         placeholder="URL de la imagen"
                         value={imgUrl}
                         onChange={(e) => setImgUrl(e.target.value)}
-                        required
                     />
                 </label>
 
+                {error && <p className="modalP-error">{error}</p>}
+
                 <div className="modalP-footer">
-                    <span className="modalP-fecha">Fecha Actual: {fechaActual}</span>
+                    <span className="modalP-fecha">Fecha actual: {fechaActual}</span>
                     <div className="modalP-botones">
-                        <button type="button" className="modalP-cancelar" onClick={onCerrar}>Cancelar</button>
-                        <button type="submit" className="modalP-enviar">Publicacion</button>
+                        <button type="button" className="modalP-cancelar" onClick={onCerrar}>
+                            Cancelar
+                        </button>
+                        <button type="submit" className="modalP-enviar" disabled={enviando}>
+                            {enviando ? "Publicando..." : "Publicar"}
+                        </button>
                     </div>
                 </div>
 
             </form>
-        </div>
+        </Modal>
     );
 }
