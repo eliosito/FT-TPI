@@ -34,6 +34,6 @@ export async function traerResumen(id) {
 }
 
 export async function traerEntradasOrg(idOrg) {
-    const respuesta = await api.get(`/controlPanel/entradas/${idOrg}`);
+    const respuesta = await api.get(`/controlPanel/entradas/${idOrg}/eventos`);
     return respuesta.data;
 }
