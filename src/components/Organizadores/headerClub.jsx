@@ -33,6 +33,7 @@ function HeaderClub() {
 
                 <nav className="header-nav2">
                     <Link href="/privado/">Home</Link>
+                    <Link href="/publico">Publico</Link>
                     <button onClick={CerrarSesion} > Cerrar Sesion</button>
                 </nav>
 
