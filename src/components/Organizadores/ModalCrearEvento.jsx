@@ -7,28 +7,83 @@ import Modal from "../../components/Modal"
 export default function ModalCrearEvento({ idOrg, onCerrar, onCreada }) {
     const [nombre, setNombre] = useState("");
     const [descripcion, setDescripcion] = useState("");
+    const [imgUrl, setImgUrl] = useState("");
     const [fecha, setFecha] = useState("");
     const [hora, setHora] = useState("");
     const [lugar, setLugar] = useState("");
     const [capacidad, setCapacidad] = useState("");
-    const [error, setError] = useState(null);
+    const [error, setError] = useState("");
+    const [archivo, setArchivo] = useState(null)
+    const [enviando, setEnviando] = useState(false);
+
+    const TIPOS_PERMITIDOS = ["image/jpeg", "image/png", "image/webp"];
+    const MAX_MB = 5;
+
+    function elegirArchivo(e) {
+        const elegido = e.target.files[0];
+        setError("");
+
+        if (!elegido) {
+            setArchivo(null);
+            return;
+        }
+
+        if (!TIPOS_PERMITIDOS.includes(elegido.type)) {
+            setError("Elegí una imagen jpg, png, webp o gif");
+            e.target.value = "";        // limpia el campo
+            setArchivo(null);
+            return;
+        }
+
+        if (elegido.size > MAX_MB * 1024 * 1024) {
+            setError(`La imagen no puede pesar más de ${MAX_MB} MB`);
+            e.target.value = "";
+            setArchivo(null);
+            return;
+        }
+
+        setArchivo(elegido);
+    }
+
+
 
     async function enviar(e) {
         e.preventDefault();
+        setEnviando(true);
+        setError("");
         try {
-            await api.post("eventos/crear", {
-                nombre,
-                descripcion,
-                organizacion_id: idOrg,
-                fecha,
-                capacidad,
-                lugar,
-                hora,
-            });
+            const datos = new FormData();
+            datos.append("nombre", nombre.trim());
+            datos.append("descripcion", descripcion.trim());
+            datos.append("organizacion_id", idOrg);
+            datos.append("fecha", fecha.trim());
+            datos.append("capacidad", capacidad.trim());
+            datos.append("lugar", lugar.trim());
+            datos.append("hora", hora.trim());
+
+            if (archivo) {
+                datos.append("imagen", archivo);          // el archivo
+            } else {
+                datos.append("img_url", imgUrl.trim());   // o la URL escrita
+            }
+
+            await api.post("eventos/crear", datos);
+
             onCreada();
+            onCerrar();
+
         } catch (err) {
             console.error(err.response?.status, err.response?.data);
-            setError(err.response?.data || "No se pudo crear el evento");
+
+            if (err.response?.status === 413) {
+                setError(`La imagen no puede pesar más de ${MAX_MB} MB`);
+            } else if (typeof err.response?.data === "string") {
+                setError(err.response.data);
+            } else {
+                setError("No se pudo crear la publicación. Intentá de nuevo.");
+            }
+        } finally {
+            setEnviando(false);
         }
     }
 
@@ -61,6 +116,11 @@ export default function ModalCrearEvento({ idOrg, onCerrar, onCreada }) {
                         value={descripcion}
                         onChange={(e) => setDescripcion(e.target.value)}
                     />
+                </label>
+
+                <label className="modalE-campo">
+                    <span>Imagen de portada</span>
+                    <input type="file" accept="image/*" onChange={elegirArchivo} />
                 </label>
 
                 <div className="modalE-fila">
