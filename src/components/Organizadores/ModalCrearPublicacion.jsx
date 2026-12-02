@@ -10,7 +10,7 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
     const [imgUrl, setImgUrl] = useState("");
     const [enviando, setEnviando] = useState(false);
     const [error, setError] = useState("");
-    const [archivo, setArchivo] = useState("null")
+    const [archivo, setArchivo] = useState(null)
 
     const fechaActual = new Date().toLocaleDateString("es-AR");
 
@@ -52,7 +52,7 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
             const datos = new FormData();
             datos.append("titulo", titulo.trim());
             datos.append("descripcion", descripcion.trim());
-            datos.append("organizador_id", idOrg);
+            datos.append("organizacion_id", idOrg);
             datos.append("activo", 1);
 
             if (archivo) {
@@ -63,7 +63,7 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
 
             await api.post("publicaciones/crear", datos);
 
-            onCreada();
+            onCreada?.();
             onCerrar();
         } catch (err) {
             console.error(err.response?.status, err.response?.data);
