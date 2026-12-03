@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { traerEventosOrg, traerEventosOrgArchivados } from "../../../services/eventosOrg";
 import { eliminarEvento } from "../../../services/eventos";
 import ModalCrearEvento from "../../../components/Organizadores/ModalCrearEvento";
-
+import ModalEditarEvento from "../../../components/Organizadores/ModalEditarEvento";
 
 function ClubTusEventos({ idOrg }) {
     const [modalAbierto, setModalAbierto] = useState(false);
@@ -15,6 +15,8 @@ function ClubTusEventos({ idOrg }) {
     const [mostrarArchivados, setMostrarArchivados] = useState(false);
     const [archivadosCargados, setArchivadosCargados] = useState(false);
     const [errorArchivados, setErrorArchivados] = useState("");
+
+    const [editando, setEditando] = useState(null);
 
     async function alternarArchivados() {
         const abrir = !mostrarArchivados;
@@ -67,63 +69,77 @@ function ClubTusEventos({ idOrg }) {
 
     return (
         <>
-        <section className="ClubTusPublicaciones">
+            <section className="ClubTusPublicaciones">
 
-            <div className="ClubPubli-header">
-                <h2>Tus Eventos.</h2>
-                <button onClick={() => setModalAbierto(true)}>Crear evento +</button>
-            </div>
+                <div className="ClubPubli-header">
+                    <h2>Tus Eventos.</h2>
+                    <button onClick={() => setModalAbierto(true)}>Crear evento +</button>
+                </div>
 
-            {error && <p className="ClubPublierror-mensaje">{error}</p>}
+                {error && <p className="ClubPublierror-mensaje">{error}</p>}
 
-            <div className="ClubPubli-grid">
-                {eventos.map((evento) => (
-                    <TarjetaEventoPrivado
-                        key={evento.id_evento}
-                        evento={evento}
-                        onEliminar={() => eliminar(evento.id_evento)}   // NUEVO
+                <div className="ClubPubli-grid">
+                    {eventos.map((evento) => (
+                        <TarjetaEventoPrivado
+                            key={evento.id_evento}
+                            evento={evento}
+                            onEliminar={() => eliminar(evento.id_evento)}   // NUEVO
+                            onEditar={() => setEditando(evento)}
+                        />
+                    ))}
+                </div>
+
+                {modalAbierto && (
+                    <ModalCrearEvento
+                        idOrg={idOrg}
+                        onCerrar={() => setModalAbierto(false)}
+                        onCreada={() => {
+                            cargar();
+                            setModalAbierto(false);
+                        }}
                     />
-                ))}
-            </div>
+                )}
 
-            {modalAbierto && (
-                <ModalCrearEvento
-                    idOrg={idOrg}
-                    onCerrar={() => setModalAbierto(false)}
-                    onCreada={() => {
-                        cargar();
-                        setModalAbierto(false);
-                    }}
-                />
-            )}
+                {editando && (
+                    <ModalEditarEvento
+                        key={editando.id_evento}
+                        idOrg={idOrg}
+                        evento={editando}
+                        onCerrar={() => setEditando(null)}
+                        onEditado={async () => {
+                            await cargar();
+                            setEditando(null);
+                        }}
+                    />
+                )}
 
-        </section>
-        <section className="ClubEventos-archivados">
-            <button type="button" onClick={alternarArchivados}>
-                {mostrarArchivados ? "Ocultar eventos finalizados" : "Ver eventos finalizados"}
-            </button>
+            </section>
+            <section className="ClubEventos-archivados">
+                <button type="button" onClick={alternarArchivados}>
+                    {mostrarArchivados ? "Ocultar eventos finalizados" : "Ver eventos finalizados"}
+                </button>
 
-            {mostrarArchivados && (
-                <>
-                    {errorArchivados && (
-                        <p className="ClubPublierror-mensaje">{errorArchivados}</p>
-                    )}
+                {mostrarArchivados && (
+                    <>
+                        {errorArchivados && (
+                            <p className="ClubPublierror-mensaje">{errorArchivados}</p>
+                        )}
 
-                    {!errorArchivados && eventosArchivados.length === 0 && (
-                        <p>No hay eventos finalizados.</p>
-                    )}
+                        {!errorArchivados && eventosArchivados.length === 0 && (
+                            <p>No hay eventos finalizados.</p>
+                        )}
 
-                    <div className="ClubPubli-grid">
-                        {eventosArchivados.map((evento) => (
-                            <TarjetaEventoPrivado
-                                key={evento.id_evento}
-                                evento={evento}
-                            />
-                        ))}
-                    </div>
-                </>
-            )}
-        </section>
+                        <div className="ClubPubli-grid">
+                            {eventosArchivados.map((evento) => (
+                                <TarjetaEventoPrivado
+                                    key={evento.id_evento}
+                                    evento={evento}
+                                />
+                            ))}
+                        </div>
+                    </>
+                )}
+            </section>
         </>
     );
 }

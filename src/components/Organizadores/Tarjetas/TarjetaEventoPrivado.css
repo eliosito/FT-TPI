@@ -104,3 +104,24 @@
 .tarjeta-eliminar:active {
   transform: scale(0.97);
 }
+
+.tarjeta-evento-privado-acciones {
+    display: flex;
+    gap: 8px;
+    padding: 0 10px 10px;
+}
+
+.tarjeta-evento-editar {
+    padding: 7px 14px;
+    border: 1px solid #3b5552;
+    border-radius: 8px;
+    background: transparent;
+    color: #8edbcc;
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.tarjeta-evento-editar:hover {
+    background: #243b38;
+}

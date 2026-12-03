@@ -8,7 +8,7 @@ function mostrarFecha(fecha) {
     return `${day}/${month}/${year}`;
 }
 
-export default function TarjetaEventoPrivado({ evento, onEliminar }) {
+export default function TarjetaEventoPrivado({ evento, onEliminar, onEditar }) {
     const capacidad = Number(evento.capacidad) || 0;
     const vendidas = Number(evento.entradas_vendidas) || 0;
     const disponibles = Math.max(capacidad - vendidas, 0);
@@ -63,11 +63,27 @@ export default function TarjetaEventoPrivado({ evento, onEliminar }) {
                     <div style={{ width: `${porcentaje}%` }} />
                 </div>
             </div>
-                        {onEliminar && (
-                <button type="button" className="tarjeta-eliminar" onClick={onEliminar}>
-                    Eliminar
-                </button>
-            )}
+            <div className="tarjeta-evento-privado-acciones">
+                {onEditar && (
+                    <button
+                        type="button"
+                        className="tarjeta-evento-editar"
+                        onClick={onEditar}
+                    >
+                        Editar
+                    </button>
+                )}
+
+                {onEliminar && (
+                    <button
+                        type="button"
+                        className="tarjeta-eliminar"
+                        onClick={onEliminar}
+                    >
+                        Eliminar
+                    </button>
+                )}
+            </div>
         </article>
     );
 }

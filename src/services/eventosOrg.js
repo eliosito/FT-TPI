@@ -23,3 +23,12 @@ export async function crearEntradaEvento(eventoId, entrada) {
 
     return respuesta.data;
 }
+
+export async function actualizarEvento(idOrg, idEvento, datos) {
+    const respuesta = await api.put(
+        `/eventos/org/${idOrg}/${idEvento}`,
+        datos
+    );
+
+    return respuesta.data;
+}
