@@ -15,6 +15,7 @@ import PrivateOrgLayout from './layouts/PrivateOrgLayout';
 import NoEncontrada from './pages/Clients/NoEncontrada';
 import AuthLayout from './layouts/AuthLayout';
 
+import RutaOrganizacion from './components/RutaOrganizacion';
 
 import OrgControlPanel from './pages/Organizadores/OrganizacionPage/OrganizacionControlPanel';
 import OrgPublicaciones from './pages/Organizadores/OrganizacionPage/OrganizacionPublicacion';
@@ -31,6 +32,7 @@ import LoginClub from './pages/Organizadores/Login/LoginClub';
 
 import { CartProvider } from "./context/CartContext";
 import Carrito from "./pages/Clients/Carrito/Carrito";
+import CrearOrganizacion from './pages/Organizadores/CrearOrganizacion';
 
 function App() {
 
@@ -60,9 +62,9 @@ function App() {
           </Route>
 
           <Route path="/publico/rastro">
-              <PublicLayout>
-                <Rastro />
-              </PublicLayout>
+            <PublicLayout>
+              <Rastro />
+            </PublicLayout>
           </Route>
 
           <Route path="/publico/login">
@@ -118,23 +120,33 @@ function App() {
           </Route>
 
           <Route path="/privado/">
-            <RutaProtegidaClub soloSocios>
-              <PrivateLayout>
-                <HomeClub />
-              </PrivateLayout>
+            <RutaProtegidaClub>
+              <RutaOrganizacion>
+                <PrivateLayout>
+                  <HomeClub />
+                </PrivateLayout>
+              </RutaOrganizacion>
             </RutaProtegidaClub>
           </Route>
 
+          <Route path="/private/crear-org">
+            <RutaProtegida soloSocios>
+              <CrearOrganizacion/>
+            </RutaProtegida>
+          </Route>
+
           <Route path="/privado/organizacion/:id" nest>
-            <RutaProtegidaClub soloSocios>
-              <PrivateOrgLayout>
-                <Switch>
-                  <Route path="/" component={OrgControlPanel} />
-                  <Route path="/publicaciones" component={OrgPublicaciones} />
-                  <Route path="/eventos" component={OrgEventos} />
-                  <Route path="/entradas" component={OrgEntradas} />
-                </Switch>
-              </PrivateOrgLayout>
+            <RutaProtegidaClub>
+              <RutaOrganizacion>
+                <PrivateOrgLayout>
+                  <Switch>
+                    <Route path="/" component={OrgControlPanel} />
+                    <Route path="/publicaciones" component={OrgPublicaciones} />
+                    <Route path="/eventos" component={OrgEventos} />
+                    <Route path="/entradas" component={OrgEntradas} />
+                  </Switch>
+                </PrivateOrgLayout>
+              </RutaOrganizacion>
             </RutaProtegidaClub>
           </Route>
 
