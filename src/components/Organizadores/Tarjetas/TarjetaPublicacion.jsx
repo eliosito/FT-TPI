@@ -1,20 +1,53 @@
+import { useState } from "react";
+import DetallePublicacion from "../../Clients/Tarjetas/DetallePublicacion";
 import "./TarjetaPublicacion.css";
-import React from "react";
 
-export default function TarjetaPublicacion({ titulo, descripcion, img_url, fecha_creacion }) {
+export default function TarjetaPublicacion({ titulo, descripcion, imagen, fecha, nombreOrganizacion, fotoOrganizacion, organizador_id, onEditar }) {
+    const [mostrarDetalle, setMostrarDetalle] = useState(false);
+
+    const publicacion = { titulo, descripcion, imagen, fecha, nombreOrganizacion, fotoOrganizacion, organizador_id };
+
+    const tarjeta = (
+        <button
+            type="button"
+            className="tarjeta-publicacion"
+            onClick={() => setMostrarDetalle(true)}
+            aria-label={`Ver publicación${titulo ? `: ${titulo}` : ""}`}
+        >
+            <img
+                className="tarjetaP-imagen"
+                src={imagen}
+                alt={titulo || "Imagen de la publicación"}
+            />
+
+            {nombreOrganizacion && (
+                <span className="tarjetaP-Organizacion">
+                    {fotoOrganizacion && (
+                        <img className="tarjetaP-logo" src={fotoOrganizacion} alt="" />
+                    )}
+                    <span className="tarjetaP-orgNombre">{nombreOrganizacion}</span>
+                </span>
+            )}
+        </button>
+    );
+
     return (
-        <article className="tarjetaClub-Publi">
+        <>
+            {onEditar ? (
+                <div className="tarjetaP-contenedor">
+                    {tarjeta}
+                    <button type="button" className="tarjetaP-editar" onClick={onEditar}>
+                        Editar
+                    </button>
+                </div>
+            ) : tarjeta}
 
-            <div className="tarjetaPubli-imagen">
-                <img src={img_url} alt={`Flyer de ${titulo}`} />
-            </div>
-
-            <div className="tarjetaPubli-info"> 
-                <h3 className="tarjetaPubli-titulo">{titulo}</h3>
-                <p className="tarjetaPubli-descripcion">{descripcion}</p>
-                <p className="tarjetaPubli-fecha">{fecha_creacion}</p>
-            </div>
-
-        </article>
+            {mostrarDetalle && (
+                <DetallePublicacion
+                    publicacion={publicacion}
+                    onClose={() => setMostrarDetalle(false)}
+                />
+            )}
+        </>
     );
 }

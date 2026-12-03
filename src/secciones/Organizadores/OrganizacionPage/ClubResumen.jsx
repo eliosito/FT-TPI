@@ -31,8 +31,7 @@ function ClubResumen({ idOrg }) {
                 <TarjetaMetrica
                     titulo="Ingresos"
                     valor={`${Number(resumen.total_recaudado ?? 0).toLocaleString("es-AR")} ARS`}
-                    comparacion="todavia no funca"
-                    icono={<LuCircleDollarSign />}
+                        icono={<LuCircleDollarSign />}
                 />
 
                 <TarjetaMetrica 
