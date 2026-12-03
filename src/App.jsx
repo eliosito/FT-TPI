@@ -130,7 +130,7 @@ function App() {
             </RutaProtegidaClub>
           </Route>
 
-          <Route path="/private/crear-org">
+          <Route path="/privado/crear-org">
             <RutaProtegida soloSocios>
               <CrearOrganizacion/>
             </RutaProtegida>

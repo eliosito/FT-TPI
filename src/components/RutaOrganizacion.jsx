@@ -29,7 +29,7 @@ function RutaOrganizacion({ children }) {
     if (estado === "denegado") {
                 console.log("no tenes permiso")
         // Un socio sin organizaciones va a crear una; los demás, al inicio
-        return <Redirect to={usuario.socio ? "/private/crear-org" : "/"} replace />;
+        return <Redirect to={usuario.socio ? "/privado/crear-org" : "/"} replace />;
 
     }
 
