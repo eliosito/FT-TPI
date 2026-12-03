@@ -67,7 +67,7 @@ export default function GestionEvento() {
         <main className="gestion-evento">
             <header className="gestion-header">
                 <h1>Gestión de entradas</h1>
-                <button type="button" onClick={() => navigate(-1)}>
+                <button type="button" onClick={() => navigate("/entradas")}>
                     Volver
                 </button>
             </header>
