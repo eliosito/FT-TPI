@@ -79,3 +79,28 @@
     background: #61cbb7;
     transition: width 180ms ease;
 }
+
+.tarjeta-eliminar {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 7px 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 107, 107, 0.4);
+  border-radius: 8px;
+  color: #ff6b6b;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tarjeta-eliminar:hover {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+  color: #101416;
+}
+
+.tarjeta-eliminar:active {
+  transform: scale(0.97);
+}
