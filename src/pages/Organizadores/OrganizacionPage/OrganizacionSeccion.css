@@ -1,0 +1,110 @@
+.seccion-org {
+    max-width: 760px;
+    padding: 24px;
+    color: #fff;
+}
+
+.seccion-org-header {
+    margin-bottom: 22px;
+}
+
+.seccion-org-header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.seccion-org-header p {
+    margin: 7px 0 0;
+    color: #9da5a9;
+}
+
+.seccion-org-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid #293237;
+    border-radius: 10px;
+    background: #1b2226;
+}
+
+.seccion-org-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.seccion-org-form label span {
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.seccion-org-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #303b40;
+    border-radius: 7px;
+    background: #111a26;
+    color: #fff;
+    font: inherit;
+}
+
+.seccion-org-form input:focus {
+    border-color: #61cbb7;
+    outline: none;
+}
+
+.seccion-org-portada {
+    display: block;
+    width: min(100%, 420px);
+    max-height: 240px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.seccion-org-form button {
+    align-self: flex-start;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 7px;
+    background: #61cbb7;
+    color: #101416;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.seccion-org-form button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.seccion-org-error {
+    margin: 0;
+    color: #ff7777;
+}
+
+.seccion-org-exito {
+    margin: 0;
+    color: #61cbb7;
+}
+
+.seccion-org-mensaje {
+    padding: 24px;
+    color: #aab1b4;
+}
+
+@media (max-width: 600px) {
+    .seccion-org {
+        padding: 16px;
+    }
+
+    .seccion-org-form {
+        padding: 16px;
+    }
+
+    .seccion-org-form button {
+        width: 100%;
+    }
+}

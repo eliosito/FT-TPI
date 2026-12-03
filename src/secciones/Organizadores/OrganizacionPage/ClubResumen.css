@@ -1,0 +1,19 @@
+.ClubIngreso-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 640px;
+}
+
+.ClubIngreso-error-mensaje {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ff6b6b;
+}
+
+@media (max-width: 640px) {
+  .ClubIngreso-grid {
+    grid-template-columns: 1fr;
+  }
+}

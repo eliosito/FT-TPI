@@ -1,0 +1,19 @@
+.orgC-layout {
+    background: #101416;
+    min-height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.orgPanel-columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .orgPanel-columnas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

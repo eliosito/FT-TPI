@@ -1,0 +1,51 @@
+.tarjetaMetrica {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 160px;
+  padding: 16px 18px;
+  background: #1c2024;
+  border: 1px solid #2a2f35;
+  border-radius: 14px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.tarjetaMetrica-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tarjetaMetrica-titulo {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #b4b9c0;
+}
+
+.tarjetaMetrica-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+
+.tarjetaMetrica-valor {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.tarjetaMetrica-comparacion {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #9aa0a8;
+}

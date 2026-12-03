@@ -1,0 +1,83 @@
+.compra-completada {
+    max-width: 900px;
+    margin: 22px auto;
+    padding: 34px;
+    border-radius: 10px;
+    background: #fff;
+    color: #111;
+}
+
+.compra-completada h1 {
+    margin: 0 0 28px;
+    text-align: center;
+    text-transform: lowercase;
+}
+
+.ticket {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    margin: 14px auto;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 12%);
+}
+
+.ticket img {
+    width: 90px;
+    height: 90px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.ticket-info,
+.ticket-estado {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ticket-info span,
+.ticket-estado small {
+    color: #555;
+    font-size: 0.78rem;
+}
+
+.ticket-estado {
+    align-items: flex-end;
+}
+
+.compra-completada > button {
+    display: block;
+    margin: 28px auto 0;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 7px rgb(0 0 0 / 16%);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .compra-completada {
+        margin: 10px;
+        padding: 18px;
+    }
+
+    .ticket {
+        grid-template-columns: 70px 1fr;
+    }
+
+    .ticket img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .ticket-estado {
+        grid-column: 1 / -1;
+        align-items: flex-start;
+    }
+}

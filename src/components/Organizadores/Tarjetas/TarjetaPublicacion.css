@@ -1,0 +1,102 @@
+.tarjeta-publicacion {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 4px;
+    background: #111;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tarjeta-publicacion::after {
+    position: absolute;
+    inset: 45% 0 0;
+    content: "";
+    background: linear-gradient(transparent, rgb(0 0 0 / 75%));
+    pointer-events: none;
+}
+
+.tarjeta-publicacion:hover .tarjetaP-imagen {
+    transform: scale(1.03);
+}
+
+.tarjetaP-imagen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 180ms ease;
+}
+
+.tarjetaP-Organizacion {
+    position: absolute;
+    z-index: 1;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.tarjetaP-logo {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #222;
+}
+
+.tarjetaP-orgNombre {
+    overflow: hidden;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 1px 5px rgb(0 0 0 / 60%);
+}
+
+@media (max-width: 480px) {
+    .tarjetaP-Organizacion {
+        right: 9px;
+        bottom: 9px;
+        left: 9px;
+        gap: 7px;
+    }
+
+    .tarjetaP-logo {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+
+    .tarjetaP-orgNombre {
+        font-size: 0.85rem;
+    }
+}
+
+.tarjetaP-contenedor {
+    position: relative;
+}
+
+.tarjetaP-editar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    padding: 6px 14px;
+    background: #fff;
+    color: #101416;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}

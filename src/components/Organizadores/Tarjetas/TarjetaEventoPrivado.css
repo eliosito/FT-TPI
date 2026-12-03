@@ -1,0 +1,127 @@
+.tarjeta-evento-privado {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #293237;
+    border-radius: 9px;
+    background: #1b2226;
+    color: #f5f7f8;
+}
+
+.tarjeta-evento-privado-imagen {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #111719;
+}
+
+.tarjeta-evento-privado-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tarjeta-evento-privado-info {
+    padding: 8px 10px 12px;
+}
+
+.tarjeta-evento-privado-titulo h3 {
+    margin: 0 0 5px;
+    overflow: hidden;
+    font-size: 0.95rem;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tarjeta-evento-privado-dato {
+    display: flex;
+    gap: 5px;
+    margin: 3px 0;
+    color: #a6afb2;
+    font-size: 0.7rem;
+    line-height: 1.3;
+}
+
+.tarjeta-evento-privado-dato > span {
+    flex: 0 0 12px;
+    color: #8d999d;
+}
+
+.tarjeta-evento-privado-lugar {
+    min-height: 2.3em;
+}
+
+.tarjeta-evento-privado-ventas {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 8px;
+    color: #d7dddf;
+    font-size: 0.7rem;
+}
+
+.tarjeta-evento-privado-ventas strong {
+    color: #61cbb7;
+}
+
+.tarjeta-evento-privado-barra {
+    height: 8px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #2b3539;
+}
+
+.tarjeta-evento-privado-barra div {
+    height: 100%;
+    border-radius: inherit;
+    background: #61cbb7;
+    transition: width 180ms ease;
+}
+
+.tarjeta-eliminar {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 7px 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 107, 107, 0.4);
+  border-radius: 8px;
+  color: #ff6b6b;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tarjeta-eliminar:hover {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+  color: #101416;
+}
+
+.tarjeta-eliminar:active {
+  transform: scale(0.97);
+}
+
+.tarjeta-evento-privado-acciones {
+    display: flex;
+    gap: 8px;
+    padding: 0 10px 10px;
+}
+
+.tarjeta-evento-editar {
+    padding: 7px 14px;
+    border: 1px solid #3b5552;
+    border-radius: 8px;
+    background: transparent;
+    color: #8edbcc;
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.tarjeta-evento-editar:hover {
+    background: #243b38;
+}

@@ -1,0 +1,147 @@
+.org-entradas {
+    width: 100%;
+    color: #fff;
+}
+
+.org-entradas-header {
+    margin-bottom: 24px;
+}
+
+.org-entradas-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.org-entradas-header p {
+    margin: 6px 0 0;
+    color: #8a969b;
+}
+
+.org-entradas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.entrada-evento-card {
+    display: grid;
+    grid-template-columns: minmax(150px, 36%) minmax(0, 1fr);
+    gap: 18px;
+    min-width: 0;
+    min-height: 220px;
+    padding: 10px;
+    overflow: hidden;
+    border: 1px solid #293237;
+    border-radius: 10px;
+    background: #1b2226;
+}
+
+.entrada-evento-imagen {
+    min-height: 200px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #111719;
+}
+
+.entrada-evento-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.entrada-evento-info {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.entrada-evento-info h2 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.entrada-evento-hora {
+    margin: 6px 0 16px;
+    color: #9da5a9;
+    font-size: 0.85rem;
+}
+
+.entrada-evento-conteo {
+    margin: 0;
+    color: #a7adaf;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.entrada-evento-conteo strong {
+    color: #61cbb7;
+}
+
+.entrada-evento-etiqueta {
+    margin: 3px 0 5px;
+    color: #b8bec0;
+    font-size: 0.68rem;
+}
+
+.entrada-evento-barra {
+    width: min(100%, 250px);
+    height: 11px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #2b3539;
+}
+
+.entrada-evento-barra div {
+    height: 100%;
+    border-radius: inherit;
+    background: #61cbb7;
+}
+
+.entrada-evento-info button {
+    width: min(100%, 250px);
+    margin-top: auto;
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #29373e;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.entrada-evento-gestionar {
+        width: min(100%, 250px);
+    margin-top: auto;
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #29373e;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.entrada-evento-info button:hover {
+    background: #34464e;
+}
+
+@media (max-width: 1100px) {
+    .org-entradas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .entrada-evento-card {
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .entrada-evento-imagen {
+        min-height: 160px;
+    }
+}

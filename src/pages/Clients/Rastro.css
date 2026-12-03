@@ -1,0 +1,237 @@
+.rastro-pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+    gap: 20px;
+    min-height: calc(100vh - 60px);
+    padding: 24px;
+    background: #ededed;
+    color: #111;
+}
+
+.rastro-lista,
+.rastro-comprobante {
+    min-width: 0;
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.rastro-lista h1 {
+    margin: 0 0 16px;
+    font-size: 1.3rem;
+    text-transform: lowercase;
+}
+
+.rastro-item {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 8px;
+    border: 1px solid #dedede;
+    border-radius: 9px;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 12%);
+}
+
+.rastro-item-imagen {
+    width: 58px;
+    height: 58px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.rastro-item-info {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.72rem;
+}
+
+.rastro-item-info > span {
+    color: #5d5d5d;
+}
+
+.rastro-item-evento {
+    overflow: hidden;
+    margin-top: 2px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rastro-ver-comprobante {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 7px rgb(0 0 0 / 17%);
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.rastro-ver-comprobante span {
+    font-size: 1rem;
+}
+
+.rastro-comprobante {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 580px;
+    padding: 24px;
+}
+
+.rastro-comprobante h2 {
+    margin: 0 0 16px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.rastro-comprobante-imagen {
+    width: 138px;
+    height: 138px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.rastro-datos {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.rastro-datos p {
+    margin: 4px 0;
+    color: #626262;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.rastro-datos p strong {
+    text-transform: uppercase;
+}
+
+.rastro-datos-compra {
+    margin-top: 28px;
+}
+
+.rastro-codigo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    text-align: center;
+}
+
+.rastro-codigo span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.rastro-codigo strong {
+    min-height: 48px;
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    letter-spacing: 3px;
+    overflow-wrap: anywhere;
+}
+
+.rastro-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(180px, 100%);
+    margin-top: 22px;
+}
+
+.rastro-acciones button {
+    min-height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 7px rgb(0 0 0 / 18%);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.rastro-acciones .rastro-salir {
+    background: #f00;
+    color: #fff;
+}
+
+.rastro-vacio,
+.rastro-seleccion {
+    color: #666;
+    text-align: center;
+}
+
+.rastro-error {
+    padding: 20px;
+    color: #b00020;
+}
+
+@media (max-width: 760px) {
+    .rastro-pagina {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .rastro-lista,
+    .rastro-comprobante {
+        padding: 16px;
+    }
+
+    .rastro-comprobante {
+        min-height: auto;
+    }
+
+    .rastro-item {
+        grid-template-columns: 54px minmax(0, 1fr);
+    }
+
+    .rastro-item-imagen {
+        width: 54px;
+        height: 54px;
+    }
+
+    .rastro-ver-comprobante {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: 4px;
+    }
+}
+
+@media (max-width: 420px) {
+    .rastro-pagina {
+        padding: 10px;
+    }
+
+    .rastro-lista,
+    .rastro-comprobante {
+        padding: 12px;
+    }
+
+    .rastro-item-info {
+        font-size: 0.66rem;
+    }
+
+    .rastro-comprobante-imagen {
+        width: 120px;
+        height: 120px;
+    }
+
+    .rastro-datos p {
+        font-size: 0.76rem;
+    }
+}
