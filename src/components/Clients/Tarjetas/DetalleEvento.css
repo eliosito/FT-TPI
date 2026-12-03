@@ -261,3 +261,32 @@
         width: 54px;
     }
 }
+
+/* Nombre + descripción corta de la entrada */
+.detalle-col-tipo {
+    min-width: 0; /* deja que el texto largo se acomode dentro de la columna del grid */
+}
+
+.detalle-entrada-texto {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.detalle-entrada-nombre {
+    font-weight: 600;
+}
+
+.detalle-entrada-corta {
+    font-size: 12px;
+    font-weight: 500;
+    color: #777;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+    .detalle-entrada-corta {
+        font-size: 11px;
+    }
+}

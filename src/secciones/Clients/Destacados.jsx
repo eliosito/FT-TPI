@@ -1,6 +1,6 @@
 import "./Destacados.css";
 import { useState, useEffect } from "react";
-import { traerEventos } from "../../services/eventos";
+import { traerEventosDestacados } from "../../services/eventos";
 import ImagenEvento from "../../components/Clients/Tarjetas/ImagenEvento";
 import Modal from "../../components/Modal";
 import DetalleEvento from "../../components/Clients/Tarjetas/DetalleEvento";
@@ -17,7 +17,7 @@ function Destacados() {
     useEffect(() => {
         async function cargar() {
             try {
-                const datos = await traerEventos({ limite: "5" });
+                const datos = await traerEventosDestacados({ limite: "5" });
                 setEventos(datos);
             } catch (err) {
                 console.error(err.response?.status, err.response?.data);
