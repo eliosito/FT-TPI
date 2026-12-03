@@ -9,3 +9,17 @@ export async function traerEventosOrgArchivados(idOrg) {
     const respuesta = await api.get(`/eventos/org/${idOrg}/archivados`);
     return respuesta.data;
 }
+
+export async function crearEvento(datos) {
+    const respuesta = await api.post("/eventos/crear", datos);
+    return respuesta.data;
+}
+
+export async function crearEntradaEvento(eventoId, entrada) {
+    const respuesta = await api.post(
+        `/eventos/${eventoId}/entradas`,
+        entrada
+    );
+
+    return respuesta.data;
+}
