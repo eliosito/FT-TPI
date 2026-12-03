@@ -69,7 +69,7 @@ function SidebarOrg() {
             <p className="sidebar-titulo">SECCION</p>
             <nav className="sidebar-nav">
                 <Item to="/cuentas" icono={<LuCopy />} texto="Crear cuentas" />
-                <Item to="/seccion" icono={<LuBookOpen />} texto="SECCION" />
+                <Item to="/seccion" icono={<LuBookOpen />} texto="Datos de Organizacion" />
             </nav>
 
         </aside>

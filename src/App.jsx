@@ -29,7 +29,7 @@ import RutaProtegidaClub from './components/RutaProtegidaClub';
 import RutaPublicaClub from './components/RutaPublicaClub';
 import Membresia from './pages/Clients/Membresia/Membresia';
 import LoginClub from './pages/Organizadores/Login/LoginClub';
-
+import OrganizacionSeccion from "./pages/Organizadores/OrganizacionPage/OrganizacionSeccion";
 
 import { CartProvider } from "./context/CartContext";
 import Carrito from "./pages/Clients/Carrito/Carrito";
@@ -147,6 +147,7 @@ function App() {
                     <Route path="/entradas" component={OrgEntradas} />
                     <Route path="/cuentas" component={OrgCuentas} />
                     <Route path="/evento/:eventoId/gestion" component={GestionEvento} />
+                    <Route path="/seccion" component={OrganizacionSeccion} />
                   </Switch>
                 </PrivateOrgLayout>
               </RutaOrganizacion>
