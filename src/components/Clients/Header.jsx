@@ -13,8 +13,6 @@ import { useCarrito } from "../../context/CartContext";
 function Header() {
 
     const { carrito } = useCarrito()
-    const [, navigate] = useLocation();
-    const usuario = getUsuario();
 
     const cantidadCarrito = carrito.reduce(
         (total, item) => total + item.cantidad,
