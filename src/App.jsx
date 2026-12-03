@@ -21,6 +21,7 @@ import OrgControlPanel from './pages/Organizadores/OrganizacionPage/Organizacion
 import OrgPublicaciones from './pages/Organizadores/OrganizacionPage/OrganizacionPublicacion';
 import OrgEventos from './pages/Organizadores/OrganizacionPage/OrganizacionEventos';
 import OrgEntradas from "./pages/Organizadores/OrganizacionPage/OrganizacionEntradas";
+import OrgCuentas from './pages/Organizadores/OrganizacionPage/OrganizacionCuentas';
 
 import RutaProtegida from './components/RutaProtegida';
 import RutaPublica from './components/RutaPublica';
@@ -144,6 +145,8 @@ function App() {
                     <Route path="/publicaciones" component={OrgPublicaciones} />
                     <Route path="/eventos" component={OrgEventos} />
                     <Route path="/entradas" component={OrgEntradas} />
+                    <Route path="/cuentas" component={OrgCuentas} />
+                    
                   </Switch>
                 </PrivateOrgLayout>
               </RutaOrganizacion>

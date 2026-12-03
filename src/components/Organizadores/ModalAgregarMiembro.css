@@ -1,0 +1,116 @@
+/* La caja de Modal.jsx toma el fondo oscuro cuando adentro está este formulario */
+.modal-caja:has(.modalM-form) {
+    max-width: 460px;
+    box-sizing: border-box;
+    background: #000000;
+    border: 1px solid #25262c;
+    color-scheme: dark;
+}
+
+.modalM-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    color: #ffffff;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    box-sizing: border-box;
+}
+
+.modalM-header {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #1d2638;
+}
+
+.modalM-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.modalM-header p {
+    margin: 4px 0 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #8a8e97;
+}
+
+.modalM-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.modalM-campo span {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.modalM-campo input,
+.modalM-campo select {
+    width: 100%;
+    padding: 14px;
+    background: #151c2b;
+    border: 1px solid #222c3f;
+    border-radius: 10px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.modalM-campo input::placeholder {
+    color: #6b7280;
+}
+
+.modalM-campo input:focus,
+.modalM-campo select:focus {
+    border-color: #1f8fb3;
+}
+
+.modalM-error {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ff6b6b;
+}
+
+.modalM-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.modalM-enviar,
+.modalM-cancelar {
+    padding: 11px 30px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modalM-enviar {
+    background: #137a9b;
+    color: #ffffff;
+}
+
+.modalM-enviar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.modalM-cancelar {
+    background: transparent;
+    color: #8a8e97;
+}
+
+.modalM-cancelar:hover {
+    color: #ffffff;
+}
