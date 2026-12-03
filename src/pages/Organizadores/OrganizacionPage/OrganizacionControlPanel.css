@@ -3,16 +3,17 @@
     min-height: 100vh;
     padding: 24px;
     box-sizing: border-box;
+}
 
+.orgPanel-columnas {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* izquierda | derecha */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 24px;
     align-items: start;
 }
 
-/* En pantallas chicas, uno debajo del otro */
 @media (max-width: 768px) {
-    .orgC-layout {
+    .orgPanel-columnas {
         grid-template-columns: minmax(0, 1fr);
     }
 }

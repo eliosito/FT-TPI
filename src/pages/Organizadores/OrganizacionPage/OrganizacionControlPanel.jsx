@@ -34,12 +34,12 @@ export default function OrgControlPanel() {
   if (!org) return <p className="orgClub-loading">Cargando organización...</p>;
 
 return (
-  <main className="orgC-layout">
-    <div className="orgC-izquierda">
+  <main className="orgC-layout orgPanel-columnas">
+    <div>
       <ClubResumen idOrg={id} />
     </div>
 
-    <div className="orgC-derecha">
+    <div>
       <ClubUltimosEventos idOrg={id} />
     </div>
   </main>

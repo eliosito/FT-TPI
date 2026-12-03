@@ -51,7 +51,7 @@ function ClubResumen({ idOrg }) {
 
                 <TarjetaMetrica
                     titulo="RPP"
-                    valor={`${Number(resumen.total_rrpp)}`}
+                    valor={`${Number(resumen.total_rrpp ?? 0)}`}
                     icono={<LuUser />}
                 />
 
