@@ -147,19 +147,6 @@ const handleSubmit = async (e) => {
 
           </form>
 
-          <div className="social-login">
-            <p>O iniciá sesión con</p>
-
-            <div className="social-buttons">
-              <button type="button" className="social-button">
-                Google
-              </button>
-
-              <button type="button" className="social-button">
-                Apple
-              </button>
-            </div>
-          </div>
 
         </div>
       </section>
