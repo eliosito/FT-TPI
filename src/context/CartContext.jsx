@@ -64,6 +64,10 @@ export function CartProvider({ children }) {
         );
     }
 
+    function vaciarCarrito() {
+    setCarrito([]);
+}
+
     return (
         <CartContext.Provider
             value={{
@@ -71,6 +75,7 @@ export function CartProvider({ children }) {
                 agregarAlCarrito,
                 cambiarCantidad,
                 quitarDelCarrito,
+                vaciarCarrito,
             }}
         >
             {children}
