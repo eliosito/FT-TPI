@@ -11,3 +11,8 @@ export async function traerEventosUsh() {
   });
   return respuesta.data;
 }
+
+export async function traerEventosDestacados() {
+  const respuesta = await api.get("eventos/destacados");
+  return respuesta.data;
+}

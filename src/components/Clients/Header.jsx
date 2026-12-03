@@ -101,13 +101,24 @@ function Header() {
                                         </div>
 
                                         <Link
-                                            href={usuario?.socio ? "/privado/" : "/publico/membresia"}
+                                            href="/privado/"
                                             role="menuitem"
                                             className="user-dropdown-item blue"
                                             onClick={() => setMenuAbierto(false)}
                                         >
-                                            {usuario?.socio ? "Panel de control" : "Hazte socio"}
+                                            Panel de control
                                         </Link>
+
+                                        {!usuario.socio && (
+                                            <Link
+                                                href="/publico/membresia"
+                                                role="menuitem"
+                                                className="user-dropdown-item blue"
+                                                onClick={() => setMenuAbierto(false)}
+                                            >
+                                                Hazte socio
+                                            </Link>
+                                        )}
 
                                         <button
                                             type="button"
@@ -117,8 +128,8 @@ function Header() {
                                         >
                                             Cerrar sesión
                                         </button>
-
                                     </>
+
                                 ) : (
                                     <button
                                         type="button"

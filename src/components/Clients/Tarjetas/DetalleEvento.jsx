@@ -176,7 +176,13 @@ function DetalleEvento({ evento, onCerrar, onAgregar }) {
                                         >
                                             <Icono aria-hidden="true" />
                                         </span>
-                                        <span>{entrada.nombre}</span>
+
+                                        <div className="detalle-entrada-texto">
+                                            <span className="detalle-entrada-nombre">{entrada.nombre}</span>
+                                            {entrada.descripcion_corta && (
+                                                <small className="detalle-entrada-corta">{entrada.descripcion_corta}</small>
+                                            )}
+                                        </div>
                                     </div>
 
                                     <div className="detalle-col-precio">
