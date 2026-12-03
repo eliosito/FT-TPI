@@ -60,11 +60,9 @@ function App() {
           </Route>
 
           <Route path="/publico/rastro">
-            <RutaProtegida roles={["admin"]}>
               <PublicLayout>
                 <Rastro />
               </PublicLayout>
-            </RutaProtegida>
           </Route>
 
           <Route path="/publico/login">
