@@ -28,68 +28,80 @@ import RutaPublicaClub from './components/RutaPublicaClub';
 import Membresia from './pages/Clients/Membresia/Membresia';
 import LoginClub from './pages/Organizadores/Login/LoginClub';
 
+
+import { CartProvider } from "./context/CartContext";
+import Carrito from "./pages/Clients/Carrito/Carrito";
+
 function App() {
 
 
   return (
     <>
-      <Switch>
-        <Route path="/">
-          <Redirect to="/publico/" />
-        </Route>
+
+      <CartProvider>
+        <Switch>
+          <Route path="/">
+            <Redirect to="/publico/" />
+          </Route>
 
 
-        {/* RUTAS PÚBLICAS */}
+          {/* RUTAS PÚBLICAS */}
 
-        <Route path="/publico/">
-          <PublicLayout>
-            <Home />
-          </PublicLayout>
-        </Route>
-
-        <Route path="/publico/publicaciones">
-          <PublicLayout>
-            <Publicaciones />
-          </PublicLayout>
-        </Route>
-
-        <Route path="/publico/rastro">
-          <RutaProtegida roles={["admin"]}>
+          <Route path="/publico/">
             <PublicLayout>
-              <Rastro />
+              <Home />
             </PublicLayout>
-          </RutaProtegida>
-        </Route>
+          </Route>
 
-        <Route path="/publico/login">
-          <RutaPublica>
-            <AuthLayout>
-              <Login />
-            </AuthLayout>
-          </RutaPublica>
-        </Route>
-
-        <Route path="/publico/register">
-          <RutaPublica>
-            <AuthLayout>
-              <Register />
-            </AuthLayout>
-          </RutaPublica>
-        </Route>
-
-        <Route path="/publico/organizacion/:id">
-          <PublicLayout>
-            <PerfilOrganizacion />
-          </PublicLayout>
-        </Route>
-
-        <Route path="/publico/membresia">
-          <RutaProtegida>
+          <Route path="/publico/publicaciones">
             <PublicLayout>
-              <Membresia />
+              <Publicaciones />
             </PublicLayout>
-          </RutaProtegida>
-        </Route>
+          </Route>
+
+          <Route path="/publico/rastro">
+            <RutaProtegida roles={["admin"]}>
+              <PublicLayout>
+                <Rastro />
+              </PublicLayout>
+            </RutaProtegida>
+          </Route>
+
+          <Route path="/publico/login">
+            <RutaPublica>
+              <AuthLayout>
+                <Login />
+              </AuthLayout>
+            </RutaPublica>
+          </Route>
+
+          <Route path="/publico/register">
+            <RutaPublica>
+              <AuthLayout>
+                <Register />
+              </AuthLayout>
+            </RutaPublica>
+          </Route>
+
+          <Route path="/publico/organizacion/:id">
+            <PublicLayout>
+              <PerfilOrganizacion />
+            </PublicLayout>
+          </Route>
+
+          <Route path="/publico/membresia">
+            <RutaProtegida>
+              <PublicLayout>
+                <Membresia />
+              </PublicLayout>
+            </RutaProtegida>
+          </Route>
+
+          <Route path="/publico/carrito">
+            <PublicLayout>
+              <Carrito />
+            </PublicLayout>
+          </Route>
 
 
 
@@ -99,36 +111,34 @@ function App() {
 
 
 
+          <Route path="/privado/login">
+            <RutaPublicaClub>
+              <AuthLayout>
+                <LoginClub />
+              </AuthLayout>
+            </RutaPublicaClub>
+          </Route>
 
+          <Route path="/privado/">
+            <RutaProtegidaClub soloSocios>
+              <PrivateLayout>
+                <HomeClub />
+              </PrivateLayout>
+            </RutaProtegidaClub>
+          </Route>
 
-        <Route path="/privado/login">
-          <RutaPublicaClub>
-            <AuthLayout>
-              <LoginClub />
-            </AuthLayout>
-          </RutaPublicaClub>
-        </Route>
-
-        <Route path="/privado/">
-          <RutaProtegidaClub soloSocios>
-            <PrivateLayout>
-              <HomeClub />
-            </PrivateLayout>
-          </RutaProtegidaClub>
-        </Route>
-
-        <Route path="/privado/organizacion/:id" nest>
-          <RutaProtegidaClub soloSocios>
-            <PrivateOrgLayout>
-              <Switch>
-                <Route path="/"component={OrgControlPanel} />
-                <Route path="/publicaciones"component={OrgPublicaciones} />
-                <Route path="/eventos"component={OrgEventos} />
-                <Route path="/entradas" component={OrgEntradas} />
-              </Switch>
-            </PrivateOrgLayout>
-          </RutaProtegidaClub>
-        </Route>
+          <Route path="/privado/organizacion/:id" nest>
+            <RutaProtegidaClub soloSocios>
+              <PrivateOrgLayout>
+                <Switch>
+                  <Route path="/" component={OrgControlPanel} />
+                  <Route path="/publicaciones" component={OrgPublicaciones} />
+                  <Route path="/eventos" component={OrgEventos} />
+                  <Route path="/entradas" component={OrgEntradas} />
+                </Switch>
+              </PrivateOrgLayout>
+            </RutaProtegidaClub>
+          </Route>
 
 
 
@@ -137,11 +147,12 @@ function App() {
 
 
 
-        <Route>
-          <NoEncontrada />
-        </Route>
+          <Route>
+            <NoEncontrada />
+          </Route>
 
-      </Switch>
+        </Switch>
+      </CartProvider>
     </>
   )
 }

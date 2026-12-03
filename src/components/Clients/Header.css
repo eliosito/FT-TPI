@@ -116,3 +116,27 @@
         font-size: 13px;
     }
 }
+
+
+.header-carrito {
+    position: relative;
+    display: inline-flex;
+    color: inherit;
+    text-decoration: none;
+}
+
+.header-carrito-contador {
+    position: absolute;
+    top: -8px;
+    right: -9px;
+    display: grid;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    place-items: center;
+    border-radius: 999px;
+    background: #61cbb7;
+    color: #111;
+    font-size: 0.68rem;
+    font-weight: 700;
+}

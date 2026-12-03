@@ -4,12 +4,16 @@ import { useState, useEffect } from "react";
 import { traerEventos } from "../../services/eventos";
 import Modal from "../../components/Modal";
 import DetalleEvento from "../../components/Clients/Tarjetas/DetalleEvento";
+import { useCarrito } from "../../context/CartContext";
 
 function ProximosEventos() {
     const [eventos, setEventos] = useState([]);
     const [error, setError] = useState(null)
 
     const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
+    
+    const { agregarAlCarrito } = useCarrito();
+
 
     useEffect(() => {
         async function cargar() {
@@ -57,6 +61,10 @@ function ProximosEventos() {
                     <DetalleEvento
                     evento={eventoSeleccionado}
                     onCerrar={() => setEventoSeleccionado(null)}
+                    onAgregar={(seleccion) => {
+                        agregarAlCarrito(seleccion)
+                        setEventoSeleccionado(null)
+                    }}
                     />
                 )}
           </Modal>

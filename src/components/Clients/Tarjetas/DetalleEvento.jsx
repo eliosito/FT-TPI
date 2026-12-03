@@ -96,13 +96,18 @@ function DetalleEvento({ evento, onCerrar, onAgregar }) {
             .filter((entrada) => cantidades[entrada.id_entrada] > 0)
             .map((entrada) => ({
                 entrada_id: entrada.id_entrada,
-                nombre: entrada.nombre,
+                nombreEntrada: entrada.nombre,
                 precio: Number(entrada.precio),
                 cantidad: cantidades[entrada.id_entrada],
+                stock: Number(entrada.cantidad),
+
                 evento_id: evento.id_evento,
+                nombreEvento: evento.nombre,
+                imagenEvento: evento.imagen,
+                lugarEvento: evento.lugar,
+                fechaEvento: evento.fecha,
             }));
 
-        // Preparado para conectar el carrito. Por ahora no guarda ni compra nada.
         onAgregar?.(seleccion);
     }
 
@@ -148,7 +153,7 @@ function DetalleEvento({ evento, onCerrar, onAgregar }) {
                         <span className="detalle-col-cantidad">Cantidad</span>
                     </div>
 
-                                       <div className="detalle-entradas-lista">
+                    <div className="detalle-entradas-lista">
                         {cargando && <p className="detalle-entradas-mensaje">Cargando entradas...</p>}
                         {error && <p className="detalle-entradas-mensaje detalle-entradas-error">{error}</p>}
 

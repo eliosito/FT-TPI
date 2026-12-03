@@ -13,11 +13,13 @@ import TarjetaEvento from "../../components/Clients/Tarjetas/TarjetaEvento";
 import Modal from "../../components/Modal";
 import DetalleEvento from "../../components/Clients/Tarjetas/DetalleEvento";
 
+import { useCarrito} from "../../context/CartContext";
 function CarruselEventos() {
     const [eventos, setEventos] = useState([]);
 
     const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
 
+    const { agregarAlCarrito } = useCarrito();
 
     useEffect(() => {
         async function cargar() {
@@ -78,6 +80,10 @@ function CarruselEventos() {
                     <DetalleEvento
                         evento={eventoSeleccionado}
                         onCerrar={() => setEventoSeleccionado(null)}
+                        onAgregar={(seleccion) => {
+                        agregarAlCarrito(seleccion)
+                        setEventoSeleccionado(null)
+                        }}
                     />
                 )}
             </Modal>

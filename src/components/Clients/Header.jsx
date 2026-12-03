@@ -7,9 +7,19 @@ import { IoSearch } from "react-icons/io5";
 import { useLocation } from "wouter";
 import { getUsuario } from "../../auth";
 
+
+import { useCarrito } from "../../context/CartContext";
+
 function Header() {
+
+    const { carrito } = useCarrito()
     const [, navigate] = useLocation();
     const usuario = getUsuario();
+
+    const cantidadCarrito = carrito.reduce(
+        (total, item) => total + item.cantidad,
+        0
+    );
 
     function CerrarSesion() {
         localStorage.removeItem("token");
@@ -45,7 +55,16 @@ function Header() {
                 </nav>
 
                 <div className="header-icons">
-                    <LuShoppingCart />
+                    <Link
+                        href="/publico/carrito"
+                        className="header-carrito"
+                        aria-label={`Abrir carrito, ${cantidadCarrito} entradas`}
+                    >
+                        <LuShoppingCart />
+                        {cantidadCarrito > 0 && (
+                            <span className="header-carrito-contador">{cantidadCarrito}</span>
+                        )}
+                    </Link>
                     <IoSearch />
                     {usuario && <span>Bienvenido {usuario.nombre}</span>}
                     <FaRegUserCircle />
