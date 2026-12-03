@@ -4,9 +4,11 @@ import Modal from "../Modal";
 import { LuSend } from "react-icons/lu";
 import "./ModalCrearPublicacion.css";
 
-export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
-    const [titulo, setTitulo] = useState("");
-    const [descripcion, setDescripcion] = useState("");
+export default function ModalCrearPublicacion({ idOrg, publicacion, onCerrar, onCreada }) {
+    const editando = Boolean(publicacion);
+
+    const [titulo, setTitulo] = useState(publicacion?.titulo ?? "");
+    const [descripcion, setDescripcion] = useState(publicacion?.descripcion ?? "");
     const [imgUrl, setImgUrl] = useState("");
     const [enviando, setEnviando] = useState(false);
     const [error, setError] = useState("");
@@ -53,7 +55,6 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
             datos.append("titulo", titulo.trim());
             datos.append("descripcion", descripcion.trim());
             datos.append("organizacion_id", idOrg);
-            datos.append("activo", 1);
 
             if (archivo) {
                 datos.append("imagen", archivo);          // el archivo
@@ -61,7 +62,12 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
                 datos.append("img_url", imgUrl.trim());   // o la URL escrita
             }
 
-            await api.post("publicaciones/crear", datos);
+            if (editando) {
+                await api.put(`publicaciones/${publicacion.id_publicacion}`, datos);
+            } else {
+                datos.append("activo", 1);
+                await api.post("publicaciones/crear", datos);
+            }
 
             onCreada?.();
             onCerrar();
@@ -73,13 +79,12 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
             } else if (typeof err.response?.data === "string") {
                 setError(err.response.data);
             } else {
-                setError("No se pudo crear la publicación. Intentá de nuevo.");
+                setError("No se pudo guardar la publicación. Intentá de nuevo.");
             }
         } finally {
             setEnviando(false);
         }
     }
-
     return (
         <Modal abierto={true} onCerrar={onCerrar} variante="priv">
             <form className="modalP-form" onSubmit={enviar}>
@@ -87,7 +92,7 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
                 <div className="modalP-header">
                     <div className="modalP-icono"><LuSend /></div>
                     <div>
-                        <h3>Crear publicación</h3>
+                        <h3>{editando ? "Editar publicación" : "Crear publicación"}</h3>
                         <p>Completá los datos para la publicación</p>
                     </div>
                 </div>
@@ -110,6 +115,13 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
                         onChange={(e) => setDescripcion(e.target.value)}
                     />
                 </label>
+
+                {editando && publicacion.img_url && (
+                    <div>
+                        <img src={publicacion.img_url} alt="Imagen actual" style={{ maxWidth: 120 }} />
+                        <p>Dejá los campos de imagen vacíos para conservarla.</p>
+                    </div>
+                )}
 
                 <label className="modalP-campo">
                     <span>Imagen del post</span>
@@ -135,7 +147,7 @@ export default function ModalCrearPublicacion({ idOrg, onCerrar, onCreada }) {
                             Cancelar
                         </button>
                         <button type="submit" className="modalP-enviar" disabled={enviando}>
-                            {enviando ? "Publicando..." : "Publicar"}
+                            {enviando ? "Guardando..." : editando ? "Guardar cambios" : "Publicar"}
                         </button>
                     </div>
                 </div>
