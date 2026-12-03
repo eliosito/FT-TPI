@@ -30,6 +30,7 @@ import RutaPublicaClub from './components/RutaPublicaClub';
 import Membresia from './pages/Clients/Membresia/Membresia';
 import LoginClub from './pages/Organizadores/Login/LoginClub';
 import OrganizacionSeccion from "./pages/Organizadores/OrganizacionPage/OrganizacionSeccion";
+import PanelAdmin from "./pages/Admin/PanelAdmin";
 
 import { CartProvider } from "./context/CartContext";
 import Carrito from "./pages/Clients/Carrito/Carrito";
@@ -132,7 +133,7 @@ function App() {
 
           <Route path="/privado/crear-org">
             <RutaProtegida soloSocios>
-              <CrearOrganizacion/>
+              <CrearOrganizacion />
             </RutaProtegida>
           </Route>
 
@@ -152,6 +153,12 @@ function App() {
                 </PrivateOrgLayout>
               </RutaOrganizacion>
             </RutaProtegidaClub>
+          </Route>
+
+          <Route path="/admin">
+            <RutaProtegida roles={["admin"]}>
+              <PanelAdmin />
+            </RutaProtegida>
           </Route>
 
 

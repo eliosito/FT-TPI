@@ -63,7 +63,11 @@ function Header() {
                     <Link href="/">Home</Link>
                     <Link href="/publico/publicaciones">Publicaciones</Link>
                     <Link href="/publico/rastro">Mi rastro</Link>
-
+                    {String(usuario?.rol).toLowerCase() === "admin" && (
+                        <Link href="/admin" className="header-admin">
+                            Admin
+                        </Link>
+                    )}
 
                 </nav>
 

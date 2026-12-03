@@ -215,3 +215,15 @@
     background: #eff6ff;
     color: #1e40af;
 }
+
+.header-nav .header-admin {
+    padding: 6px 11px;
+    border: 1px solid #3a7e8d;
+    border-radius: 7px;
+    color: #2e6875;
+    font-size: 0.9rem;
+}
+
+.header-nav .header-admin:hover {
+    background: #eef7f8;
+}

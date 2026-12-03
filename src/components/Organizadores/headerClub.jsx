@@ -48,6 +48,11 @@ function HeaderClub() {
 
                 <nav className="club-nav">
                     <Link href="/privado/">Home</Link>
+                    {String(usuario?.rol).toLowerCase() === "admin" && (
+                        <Link href="/admin" className="header-admin">
+                            Admin
+                        </Link>
+                    )}
                 </nav>
 
                 <div className="club-icons">
