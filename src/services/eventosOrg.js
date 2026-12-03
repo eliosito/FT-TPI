@@ -5,3 +5,7 @@ export async function traerEventosOrg(id) {
   return respuesta.data;
   
 }
+export async function traerEventosOrgArchivados(idOrg) {
+    const respuesta = await api.get(`/eventos/org/${idOrg}/archivados`);
+    return respuesta.data;
+}
