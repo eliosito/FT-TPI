@@ -30,17 +30,21 @@ function ClubResumen({ idOrg }) {
             <div className="ClubIngreso-grid">
                 <TarjetaMetrica
                     titulo="Ingresos"
-                    valor={`${Number(resumen.total_recaudado).toLocaleString("es-AR")} ARS`}
+                    valor={`${Number(resumen.total_recaudado ?? 0).toLocaleString("es-AR")} ARS`}
                     comparacion="todavia no funca"
                     icono={<LuCircleDollarSign />}
                 />
 
-                <TarjetaMetrica titulo="Eventos" valor="50.000" icono={<LuCalendar />} />
+                <TarjetaMetrica 
+                titulo="Eventos" 
+                valor={`${Number(resumen.total_eventos ?? 0).toLocaleString("es-AR")}`}
+                icono={<LuCalendar />} 
+                />
 
 
                 <TarjetaMetrica
                     titulo="Entradas Vendidas"
-                    valor={`${Number(resumen.entradas_vendidas).toLocaleString("es-AR")}`}
+                    valor={`${Number(resumen.entradas_vendidas ?? 0).toLocaleString("es-AR")}`}
                     icono={<LuTicket />}
                 />
 

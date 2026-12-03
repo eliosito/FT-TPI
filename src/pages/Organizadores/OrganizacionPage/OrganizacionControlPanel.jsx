@@ -33,14 +33,15 @@ export default function OrgControlPanel() {
   if (error) return <p>{error}</p>
   if (!org) return <p className="orgClub-loading">Cargando organización...</p>;
 
-
-  return (
-    <main className="orgC-layout">
-
+return (
+  <main className="orgC-layout">
+    <div className="orgC-izquierda">
       <ClubResumen idOrg={id} />
+    </div>
+
+    <div className="orgC-derecha">
       <ClubUltimosEventos idOrg={id} />
-
-
-    </main>
-  );
+    </div>
+  </main>
+);
 }
