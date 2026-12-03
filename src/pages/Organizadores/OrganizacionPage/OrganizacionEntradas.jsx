@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "wouter";
 import { traerEntradasOrg } from "../../../services/ControlPanel";
 import "./OrganizacionEntradas.css";
+import { Link } from "wouter";
 
 export default function OrgEntradas() {
     const { id } = useParams();
@@ -82,12 +83,12 @@ export default function OrgEntradas() {
                                         <div style={{ width: `${porcentaje}%` }} />
                                     </div>
 
-                                    <button
-                                        type="button"
-                                        onClick={() => console.log("Gestionar evento", evento.id_evento)}
+                                    <Link
+                                        className="entrada-evento-gestionar"
+                                        href={`/evento/${evento.id_evento}/gestion`}
                                     >
                                         Gestionar
-                                    </button>
+                                    </Link>
                                 </div>
                             </article>
                         );

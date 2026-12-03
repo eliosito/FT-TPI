@@ -34,7 +34,7 @@ import LoginClub from './pages/Organizadores/Login/LoginClub';
 import { CartProvider } from "./context/CartContext";
 import Carrito from "./pages/Clients/Carrito/Carrito";
 import CrearOrganizacion from './pages/Organizadores/CrearOrganizacion';
-
+import GestionEvento from "./pages/Organizadores/OrganizacionPage/GestionEvento";
 function App() {
 
 
@@ -146,7 +146,7 @@ function App() {
                     <Route path="/eventos" component={OrgEventos} />
                     <Route path="/entradas" component={OrgEntradas} />
                     <Route path="/cuentas" component={OrgCuentas} />
-                    
+                    <Route path="/evento/:eventoId/gestion" component={GestionEvento} />
                   </Switch>
                 </PrivateOrgLayout>
               </RutaOrganizacion>
