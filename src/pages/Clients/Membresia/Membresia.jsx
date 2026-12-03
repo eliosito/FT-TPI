@@ -77,7 +77,7 @@ function Membresia() {
             
             const datos = await comprarMembresia();
             localStorage.setItem("token", datos.token)
-            navigate("/public/crear-organizacion", { replace: true });
+            navigate("/privado/crear-org", { replace: true });
         } catch (error) {
             console.error(error.response?.status, error.response?.data);
             setErrores({ general: "No se pudo procesar el pago. Intentá de nuevo." });
